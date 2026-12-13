@@ -1,0 +1,201 @@
+<div class="layout">
+  <aside aria-label="目录">
+    <strong>使用文档</strong>
+    <a href="#start">快速开始</a><a href="#connect">连接空间</a
+    ><a href="#plugins">安装插件</a><a href="#device">电脑与手机下载</a
+    ><a href="#sync">文件同步</a><a href="#dashboard">数据看板</a
+    ><a href="#update">软件更新</a><a href="#sdk">插件开发</a>
+  </aside>
+  <div class="guide">
+    <section id="start">
+      <h1>快速开始</h1>
+      <p>
+        第一次用
+        AnyPath？先在本地写一条笔记。这个过程无需账号，也无需部署服务器。
+      </p>
+      <ol>
+        <li>
+          <a href="https://anypath.org/download">下载 Windows 社区版</a>，在
+          Windows 10 或 11 的 x64 电脑上安装并打开。若提示缺少
+          WebView2，请先安装其运行时。
+        </li>
+        <li>
+          在本地窗口打开「插件中心」，找到「随手记」，点击「安装」。核对发布者指纹和权限后确认。
+        </li>
+        <li>在侧栏打开「随手记」，写下第一条笔记。重新打开该空间即可查看。</li>
+      </ol>
+      <p class="tip">
+        笔记只保存在当前设备的当前空间。清除站点数据或卸载插件会删除笔记，请提前备份重要内容。
+      </p>
+    </section>
+    <section id="connect">
+      <h2>连接空间</h2>
+      <p>
+        让空间管理员提供服务地址，例如
+        <code>https://files.example.com</code
+        >。官网、插件市场和更新站都不能用来登录空间。
+      </p>
+      <ol>
+        <li>
+          在本地首页填写 HTTPS
+          根地址，也可以点「扫码加入」，扫描空间二维码或粘贴邀请链接。
+        </li>
+        <li>
+          核对域名后连接，在新窗口使用该空间的账号登录。Android、macOS 和 Linux
+          用户可用浏览器直接打开空间地址。
+        </li>
+        <li>
+          连接失败时，先用浏览器访问该地址下的
+          <code>/workspace/info</code>。返回 404
+          时，请管理员检查服务端版本以及反向代理是否转发了这个路径。
+        </li>
+      </ol>
+      <details>
+        <summary>自托管部署要点</summary>
+        <p>
+          已有社区版源码的管理员可在项目根目录准备
+          .env，配置域名、管理员账号和密码摘要。为 ADMIN_KEY、WRITE_KEY 和
+          AGENT_KEY 分别生成独立密钥，并单独配置 DB_PASSWORD。按项目说明运行
+          <code>docker compose up -d --build</code>。
+        </p>
+        <p>
+          自备反向代理时保留 Host，转发 <code>/workspace/info</code>、<code
+            >/api/</code
+          >
+          和 <code>/ws/</code>，支持 WebSocket
+          升级。将数据库放在持久卷中并定期备份。
+        </p>
+      </details>
+    </section>
+    <section id="plugins">
+      <h2>安装插件</h2>
+      <p>
+        本地空间可用随手记、计数器和乘法计算器。设备概况、导入统计需要在远程空间的插件中心安装。
+      </p>
+      <ul>
+        <li>
+          <strong>在线读取</strong>　从<a href="https://plugins.anypath.org/"
+            >插件市场</a
+          >复制注册表地址，打开「插件中心 →
+          切换注册表」，粘贴地址并点击「读取市场」。选择插件后确认安装。
+        </li>
+        <li>
+          <strong>离线导入</strong>　下载单个插件的 JSON
+          包，在目标空间选择「插件中心 →
+          导入插件」。完整注册表不能作为单包导入。
+        </li>
+        <li>
+          <strong>管理权限</strong
+          >　在「已安装」中撤销授权、停用或卸载。升级需同一作者和更高版本，保留的上一个版本可用于回滚。
+        </li>
+      </ul>
+      <p>
+        请通过可信渠道核对作者的 SHA-256
+        公钥指纹。签名验证通过仅说明包与签名密钥匹配。
+      </p>
+    </section>
+    <section id="device">
+      <h2>在手机上发起电脑下载</h2>
+      <ol>
+        <li>
+          在 Windows 上安装 rclone，运行 <code>rclone config</code> 配置名为
+          <code>pikpak</code> 的远端，用
+          <code>rclone lsd pikpak:</code> 检查目录。
+        </li>
+        <li>
+          在本地首页编辑可信空间，勾选「登录后自动配对此电脑」，连接并登录。空间管理员可以访问专用下载目录中的文件。
+        </li>
+        <li>
+          手机浏览器登录同一空间，在「我的设备」确认电脑在线。进入
+          PikPak，选中文件并点「下载到电脑」，在「下载任务」查看进度，完成后从「本地文件」预览。
+        </li>
+      </ol>
+      <details>
+        <summary>为什么显示 Windows 未连接？</summary>
+        <p>
+          这表示空间当前无法联系下载设备。请保持电脑在线、对应空间窗口打开，并检查代理和设备授权。同一空间只保留一个活动下载设备。需要关闭客户端后继续下载时，可单独运行
+          Agent。
+        </p>
+      </details>
+    </section>
+    <section id="sync">
+      <h2>文件同步</h2>
+      <p>
+        分别在服务器和电脑上启动 Syncthing，添加彼此的设备 ID，再共享同一文件夹
+        ID。单向分发时将服务器设为「仅发送」，电脑设为「仅接收」。双向编辑时两端都选「发送与接收」。
+      </p>
+      <p>
+        先用空目录测试，启用版本控制并备份重要文件。删除操作可能同步到其他设备。AnyPath
+        的「文件同步」提供配置说明，实际同步由 Syncthing 运行。
+      </p>
+    </section>
+    <section id="dashboard">
+      <h2>数据看板</h2>
+      <p>
+        将专用写入令牌提供给导入工具，向空间的
+        <code>POST /api/records/daily</code> 发送 JSON 对象。以下示例使用
+        Bash，请把示例域名换成自己的空间地址，并预先配置环境变量 WRITE_KEY。
+      </p>
+      <pre>
+curl --fail https://files.example.com/api/records/daily \
+  -H "Authorization: Bearer $WRITE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"摘要":"新增笔记","数量":3}'</pre>
+      <p>
+        成功返回
+        201。每次提交都会新增一条记录，刷新「数据看板」查看。请勿向导入工具提供设备密钥或管理员凭据。
+      </p>
+    </section>
+    <section id="update">
+      <h2>软件更新</h2>
+      <p>
+        在 Windows 社区版 1.2 的本地窗口进入「设置 →
+        软件更新」。通常保留官方来源即可。新版下载并校验后，点击应用内提示确认安装重启。更换空间不会自动更换更新来源。
+      </p>
+      <p>
+        要使用社区版镜像，可选「自托管」，填写
+        <code>https://releases.anypath.org</code
+        >，选择「填入官方公钥」，核对并确认信任后保存来源并重启。切换前请先完成下载任务。
+      </p>
+    </section>
+    <section id="sdk">
+      <h2>插件开发</h2>
+      <p>
+        SDK v1
+        由宿主渲染视图。以下是一个计数插件的清单示例，需用作者自己的密钥签名后才能导入。
+      </p>
+      <pre>
+{
+  "apiVersion": 1,
+  "id": "org.example.reading",
+  "name": "阅读计数",
+  "description": "记录读完的书本数量。",
+  "version": "1.0.0",
+  "view": "counter",
+  "permissions": ["storage"]
+}</pre>
+      <p>
+        <code>note</code> 和 <code>counter</code> 使用 storage。远程视图
+        <code>device</code> 和 <code>records</code> 分别申请 device.summary 和
+        records.summary。<code>calculator</code> 使用受限整数
+        WASM，权限数组为空。
+      </p>
+      <p>
+        已有项目源码时，在根目录将示例保存为 reading.json，使用 Node.js 22.18
+        或更新版本运行以下命令。仅首次创建作者密钥，后续升级沿用同一密钥，妥善备份私钥。
+      </p>
+      <pre>
+umask 077
+mkdir -p "$HOME/.config/anypath"
+key="$HOME/.config/anypath/author.key"
+node packages/sdk-js/sign.mjs keygen "$key"
+node --experimental-strip-types packages/sdk-js/sign.mjs pack "$key" reading.json reading.plugin.json
+node --experimental-strip-types packages/sdk-js/index.mjs registry.json reading.plugin.json</pre>
+      <p>
+        导入 reading.plugin.json 验证插件。如需分发，把 registry.json
+        放在支持跨域 GET 的 HTTPS 静态站点。地址应直接返回 JSON，最多 50 项、1
+        MiB。请通过独立渠道提供公钥指纹。
+      </p>
+    </section>
+  </div>
+</div>
