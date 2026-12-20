@@ -108,7 +108,7 @@
       <p>同一账号在同一空间登录的电脑、手机和服务器可以互相访问文件。AnyPath 本身不共享任何目录，由官方插件「文件」完成：在任意设备上浏览和传输，在电脑或服务器上还能共享本机文件夹。空间需启用设备组网，「我的设备」会显示每台设备提供的服务。</p>
       <ol>
         <li>从「插件中心」安装「文件」。它是原生插件，在电脑上会运行本机程序，拥有你的账号在这台电脑上的全部权限，因此只提供官方发布的版本。Android 和浏览器只安装界面，不运行程序。</li>
-        <li>在要共享文件的电脑上打开「文件」，点左侧「本机共享」，再点「选择文件夹」，填写名称并选择只读或读写，然后点「添加共享」。服务器上运行 <code>anypath-agent plugin install org.anypath.business.files</code>，再用 <code>anypath-agent plugin exec org.anypath.business.files share add --rw 名称 /路径</code> 添加共享。共享只能在这台设备本机修改。</li>
+        <li>在要共享文件的电脑上打开「文件」，点左侧「本机」下的「我共享的」，再点「添加共享」，选择文件夹，名称默认取文件夹名，选只读或读写后点「添加」。服务器上运行 <code>anypath-agent plugin install org.anypath.business.files</code>，再用 <code>anypath-agent plugin exec org.anypath.business.files share add --rw 名称 /路径</code> 添加共享。共享只能在这台设备本机修改。</li>
         <li>在其他设备上打开「文件」，选择设备和共享即可浏览、预览图片与文本、下载。电脑和浏览器还能上传、新建文件夹、改名和删除；Android 只能查看和下载。</li>
       </ol>
       <p class="tip">读写共享中删除或覆盖的文件会从共享设备上直接删除，无法找回；同步到本机时，对方删除的文件本机也会删除。</p>
@@ -118,7 +118,7 @@
       </details>
       <details>
         <summary>以前装过「文件服务」和「文件管理」，现在怎么办？</summary>
-        <p>两者已合并为「文件」。更新「文件管理」或安装「文件」后，「文件服务」会被自动移除，原有共享由「文件」接管，在「本机共享」中查看。</p>
+        <p>两者已合并为「文件」。更新「文件管理」或安装「文件」后，「文件服务」会被自动移除，原有共享由「文件」接管，在「我共享的」中查看。</p>
       </details>
     </section>
     <section id="drives">
