@@ -18,7 +18,6 @@
       <ol>
         <li><a href="https://anypath.org/#downloads">下载客户端</a>，选择当前系统和架构。Windows 若提示缺少 WebView2，请先安装其运行时。</li>
         <li>打开后用邮箱注册官方账号并登录。使用自己的服务器时，见<a href="#connect">连接空间</a>。</li>
-        <li>在「设置 → 软件更新」选择「测试版」并更新。插件市场目前需要 1.0.11 测试版，正式版 1.0.10 读不了新的市场目录。</li>
         <li>打开「插件中心 → 发现」，安装需要的插件，例如「文件」。安装后在侧栏打开。</li>
         <li>在其他设备上登录同一账号，它们会出现在首页的「我的设备」。服务器见<a href="#server">添加服务器</a>。</li>
       </ol>
@@ -55,10 +54,10 @@
       <h2>添加服务器</h2>
       <p>没有桌面的 Linux 服务器用设备程序 <code>anypath-agent</code> 加入账号，可以共享文件夹、使用网盘。</p>
       <ol>
-        <li>从更新清单取得下载地址并核对摘要，安装到自己的用户目录。ARM64 把 <code>x86_64</code> 换成 <code>aarch64</code>。这里用测试版，因为安装市场里的插件需要 1.0.11：
+        <li>从更新清单取得下载地址并核对摘要，安装到自己的用户目录。ARM64 把 <code>x86_64</code> 换成 <code>aarch64</code>：
           <pre>
 mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
-curl -fsS https://releases.anypath.org/updates/windows-beta/agent-linux-x86_64.json -o agent.json
+curl -fsS https://releases.anypath.org/updates/windows/agent-linux-x86_64.json -o agent.json
 curl -fL "$(python3 -c 'import json;print(json.load(open("agent.json"))["url"])')" -o anypath-agent
 python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath-agent")' | sha256sum -c &amp;&amp; chmod +x anypath-agent</pre></li>
         <li>运行 <code>~/.local/bin/anypath-agent login</code>，在任意浏览器打开显示的链接，核对设备后点「允许」。自建空间加 <code>-server https://files.example.com</code>。</li>
@@ -74,7 +73,7 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
         <li><strong>原生插件</strong>会在电脑上运行本机程序，拥有你在这台电脑上的全部权限，因此只接受官方发布的版本。</li>
       </ul>
       <p>打开插件中心时会检查更新，也可以点「检查更新」。自动更新需要在插件设置里单独开启，新增权限时会再问你。提示不兼容时，请先更新客户端。</p>
-      <p class="tip">插件市场需要 1.0.11 测试版，目前提供 Windows x64、macOS arm64 和 Android。其他平台暂时可以从<a href="https://plugins.anypath.org/">插件市场</a>下载支持 1.0.10 的插件包，再点「导入插件」。</p>
+      <p class="tip">插件市场需要 1.0.11 或更高版本。发现页是空的或只有按键重映射时，请先<a href="#update">更新客户端</a>。</p>
       <p>侧栏里的插件图标可以拖动排序。窄屏在导航中拖动右侧手柄，也可以聚焦插件后按 Alt + ↑ 或 Alt + ↓。</p>
       <details>
         <summary>安装市场以外的插件</summary>
@@ -135,15 +134,15 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
     </section>
     <section id="tools">
       <h2>其他官方插件</h2>
-      <p>完整列表见<a href="https://plugins.anypath.org/">插件市场</a>。标有「1.0.11」的插件需要客户端 1.0.11，目前为测试版，更新方法见<a href="#update">软件更新</a>。</p>
+      <p>完整列表见<a href="https://plugins.anypath.org/">插件市场</a>。都需要客户端 1.0.11 或更高版本。</p>
       <ul>
-        <li><strong>终端</strong>（1.0.11，电脑）　使用本机的 PowerShell、WSL、zsh 等，保存服务器后一键 SSH 连接。支持多标签、分屏、断线重连和传文件。切到其他页面后继续运行，退出 AnyPath 时结束。</li>
-        <li><strong>截图</strong>（1.0.11，Windows x64 和 macOS arm64）　用快捷键截取区域、窗口、全屏和长页面，直接标注、复制或保存，图片只留在本机。Mac 版为试用，首次使用要允许录屏，插件更新后可能要重新允许。</li>
-        <li><strong>邮箱</strong>（1.0.11，电脑）　收发 QQ、163、Gmail、iCloud 等支持 IMAP 的邮箱，有新邮件时提醒。多数邮箱需要在网页版生成授权码或专用密码。Outlook 暂不可用。</li>
-        <li><strong>云资源</strong>（1.0.11，电脑）　查看阿里云和谷歌云的服务器、监控、费用与余额，到期或花费异常时提醒，只读取、不修改。请使用只有查询权限的密钥。</li>
-        <li><strong>域名</strong>（1.0.11，电脑）　查询域名能否注册，比较各注册商的首年、续费和转入价。</li>
-        <li><strong>模型价格</strong>（1.0.11，全部平台）　查看大模型的官方价和各平台报价，按用量估算每月费用。</li>
-        <li><strong>番茄钟</strong>（1.0.11，全部平台）　各设备共用一个计时，电脑上可用全局快捷键，到点提醒。</li>
+        <li><strong>终端</strong>（电脑）　使用本机的 PowerShell、WSL、zsh 等，保存服务器后一键 SSH 连接。支持多标签、分屏、断线重连和传文件。切到其他页面后继续运行，退出 AnyPath 时结束。</li>
+        <li><strong>截图</strong>（Windows x64 和 macOS arm64）　用快捷键截取区域、窗口、全屏和长页面，直接标注、复制或保存，图片只留在本机。Mac 版为试用，首次使用要允许录屏，插件更新后可能要重新允许。</li>
+        <li><strong>邮箱</strong>（电脑）　收发 QQ、163、Gmail、iCloud 等支持 IMAP 的邮箱，有新邮件时提醒。多数邮箱需要在网页版生成授权码或专用密码。Outlook 暂不可用。</li>
+        <li><strong>云资源</strong>（电脑）　查看阿里云和谷歌云的服务器、监控、费用与余额，到期或花费异常时提醒，只读取、不修改。请使用只有查询权限的密钥。</li>
+        <li><strong>域名</strong>（电脑）　查询域名能否注册，比较各注册商的首年、续费和转入价。</li>
+        <li><strong>模型价格</strong>（全部平台）　查看大模型的官方价和各平台报价，按用量估算每月费用。</li>
+        <li><strong>番茄钟</strong>（全部平台）　各设备共用一个计时，电脑上可用全局快捷键，到点提醒。</li>
         <li><strong>汇率计算器</strong>（全部平台）　输入金额，同时换算成多种货币。</li>
         <li><strong>代理启动</strong>（Windows x64 和 macOS）　让指定的应用经 HTTP 代理启动，不用开全局代理。</li>
         <li><strong>按键重映射</strong>（Windows）　设置全局快捷键和按键替换。停用或卸载插件会关闭映射。</li>
