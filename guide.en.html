@@ -1,0 +1,194 @@
+<div class="layout">
+  <aside aria-label="Contents">
+    <strong>Guide</strong>
+    <a href="#start">Get started</a>
+    <a href="#connect">Connect to a space</a>
+    <a href="#server">Add a server</a>
+    <a href="#plugins">Install plugins</a>
+    <a href="#files">Files</a>
+    <a href="#drives">Drives</a>
+    <a href="#tools">Other plugins</a>
+    <a href="#update">Software updates</a>
+    <a href="#sdk">Write plugins</a>
+  </aside>
+  <div class="guide">
+    <section id="start">
+      <h1>Get started</h1>
+      <p>AnyPath connects the computers, phones and servers of one account. Files, cloud drives, a terminal and more are plugins you install when you need them.</p>
+      <ol>
+        <li><a href="https://anypath.org/en#downloads">Download the app</a> for your system and processor. If Windows says WebView2 is missing, install its runtime first.</li>
+        <li>Open it, sign up for an official account with your email address and sign in. To use your own server, see <a href="#connect">Connect to a space</a>.</li>
+        <li>Open “Plugins → Discover” and install what you need, such as Files. Installed plugins open from the sidebar.</li>
+        <li>Sign in to the same account on your other devices. They appear under “My devices” on the home page. For servers, see <a href="#server">Add a server</a>.</li>
+      </ol>
+      <p>“My devices” shows how each device is connected: green is direct, yellow goes through a relay or the server and may be slower. Choose “More → Check connection” on a device to see why it cannot connect directly.</p>
+      <p>AnyPath follows the language of your system. To choose one yourself, open “Settings” and change “Language”.</p>
+    </section>
+    <section id="connect">
+      <h2>Connect to a space</h2>
+      <p>A space is the server your account lives on. The app uses the official space by default; a self-hosted space runs the same program. The website, the plugin market and the update site are not spaces and cannot be signed in to.</p>
+      <ol>
+        <li>On the sign-in page, choose “Switch space” to open the server list and enter the HTTPS root address, such as <code>https://files.example.com</code>. You can also choose “Join by QR code” to scan a space's QR code or paste an invitation link.</li>
+        <li>Check the domain, connect, and sign in with your account on that space. Switch later under “Settings”. In a browser, just open the address of the space.</li>
+        <li>If connecting fails, open <code>/workspace/info</code> under that address in a browser. If it answers 404, ask the administrator to check the server version and whether the reverse proxy forwards this path.</li>
+      </ol>
+      <p class="tip">Accounts, devices and plugins are separate in each space, so install plugins again after changing to another one. Offline, a space you have signed in to still opens and its installed plugins work.</p>
+      <details>
+        <summary>Hosting your own space</summary>
+        <p>
+          A self-hosted space runs the same server as the official one with a different configuration. In the project root, copy
+          <code>.env.example</code> and <code>deploy/anypath.example.toml</code>, fill in the domain of the space, the domain of the device network, the public
+          IPv4 address and the name of the space, run <code>docker compose up -d --build</code>, and add an account with
+          <code>docker compose exec server ./server account add you@example.com</code>.
+          Sending email is optional; once configured, people can sign up by email and reset their password.
+        </p>
+        <p>
+          The server must be reachable from the internet directly, with TCP 443 and UDP 3478 open. Run
+          <code>docker compose exec server ./server check</code>
+          to check the configuration, the control server and the relay. With your own reverse proxy, keep the Host header, forward <code>/workspace/info</code>, <code>/api/</code>
+          and <code>/ws/</code>, and support WebSocket upgrades. The account database is in a persistent volume; back it up regularly.
+        </p>
+        <p>The full steps are in the <a href="https://github.com/anypath-org/anypath/blob/main/docs/setup.md">setup guide</a> (in Chinese).</p>
+      </details>
+    </section>
+    <section id="server">
+      <h2>Add a server</h2>
+      <p>Linux servers without a desktop join your account with the device program <code>anypath-agent</code>. They can share folders and use drives.</p>
+      <ol>
+        <li>Get the download address from the update manifest, verify the digest and install it in your own home folder. On ARM64, replace <code>x86_64</code> with <code>aarch64</code>:
+          <pre>
+mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -fsS https://releases.anypath.org/updates/windows/agent-linux-x86_64.json -o agent.json
+curl -fL "$(python3 -c 'import json;print(json.load(open("agent.json"))["url"])')" -o anypath-agent
+python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath-agent")' | sha256sum -c &amp;&amp; chmod +x anypath-agent</pre></li>
+        <li>Run <code>~/.local/bin/anypath-agent login</code>, open the link it shows in any browser, check the device and choose “Approve”. For a self-hosted space add <code>-server https://files.example.com</code>.</li>
+        <li>Run <code>~/.local/bin/anypath-agent run</code> to stay online. To keep it running, use the <a href="https://github.com/anypath-org/anypath/blob/main/deploy/anypath-agent.service">systemd example</a>.</li>
+        <li>Optional: <code>anypath-agent update auto on</code> updates the program automatically, and <code>anypath-agent plugin auto on</code> updates plugins.</li>
+      </ol>
+    </section>
+    <section id="plugins">
+      <h2>Install plugins</h2>
+      <p>Browse and install under “Plugins → Discover”. Under “Installed” you can see versions and permissions, and turn plugins off or remove them. Plugins are installed per space.</p>
+      <ul>
+        <li><strong>Web plugins</strong> run in an isolated frame. They can go online but cannot read your files or your sign-in. Reading or writing the clipboard, choosing a file and the like need your confirmation each time.</li>
+        <li><strong>Native plugins</strong> run a program on your computer with all of your rights there, so only officially published ones are accepted.</li>
+      </ul>
+      <p>AnyPath checks for updates when you open Plugins, or when you choose “Check for updates”. Turn on automatic updates in the plugin settings; new permissions are always asked for. If a plugin is not compatible, update the app first.</p>
+      <p class="tip">The plugin market needs version 1.0.11 or later. If Discover is empty or shows only Key Remapping, <a href="#update">update the app</a> first.</p>
+      <p>Drag the plugin icons in the sidebar to sort them. In a narrow window, drag the handle on the right in the navigation, or focus a plugin and press Alt + ↑ or Alt + ↓.</p>
+      <details>
+        <summary>Plugins from outside the market</summary>
+        <p>A single plugin: choose “Import plugin” and select its signed JSON package. Another market: open “Plugin settings → Plugin source”, paste the registry address and choose “Load market”. “Use official market” brings you back.</p>
+        <p>Before installing, check the author's SHA-256 key fingerprint through a channel you trust. A valid signature only shows that the package matches the signing key, not that its content can be trusted.</p>
+      </details>
+    </section>
+    <section id="files">
+      <h2>Manage files between devices</h2>
+      <p>Computers, phones and servers signed in to the same account in the same space can reach each other's files. AnyPath itself shares nothing; the official plugin Files does. Browse and transfer on any device, and share folders from a computer or server. The space needs its device network turned on. “My devices” shows which services each device offers.</p>
+      <ol>
+        <li>Install Files from “Plugins”. It is a native plugin: on a computer it runs a program with all of your rights there, so only the officially published version is available. Android and browsers install the interface only and run no program.</li>
+        <li>On the computer with the files, open Files, choose “Shared by me” under “This computer” on the left, then “Share a folder”. Select a folder, keep or change its name, choose read only or read and write, and choose “Add”. On a server, run <code>anypath-agent plugin install org.anypath.business.files</code>, then <code>anypath-agent plugin exec org.anypath.business.files share add --rw name /path</code>. Shares can only be changed on the device itself.</li>
+        <li>On another device, open Files and choose the device and the share to browse, preview pictures and text, and download. Computers and browsers can also upload, create folders, rename and delete; Android can only view and download.</li>
+      </ol>
+      <p class="tip">Files deleted or overwritten in a read and write share are gone from the sharing device and cannot be recovered. When you sync to this computer, files deleted on the other device are deleted here too.</p>
+      <details>
+        <summary>Which way do transfers go? Do they use the traffic of the space?</summary>
+        <p>Computers and phones first try a direct connection, then the relay of the space, and after 3 seconds without a connection the space server. Browsers always go through the server. Files shows the current way. Traffic through the server is limited per account and counts towards a monthly allowance; once it is used up, wait until the devices can connect directly.</p>
+      </details>
+      <details>
+        <summary>I installed the older “文件服务” and “文件管理” plugins. What now?</summary>
+        <p>Both are now one plugin, Files. After you update the old one or install Files, the old service is removed automatically and Files takes over its shares. See them under “Shared by me”.</p>
+      </details>
+    </section>
+    <section id="drives">
+      <h2>Use cloud drives</h2>
+      <p>The official plugin Drives brings PikPak, S3, SMB and WebDAV into AnyPath. A drive is used only on the computer it was added on; other devices, phones and browsers do not see it. To use it on another computer, add it there as well. Browsing files needs the device network of the space.</p>
+      <ol>
+        <li>On a computer, install Drives from “Plugins”, open it, choose “My drives” on the left, then “Add a drive”.</li>
+        <li>Choose the type, enter the account and choose “Verify and add”. It is saved only if the connection works. New drives are read only; change that if you need to upload, rename or delete.</li>
+        <li>Choose the drive on the left to browse, preview pictures and text, and download. With read and write access you can also upload, create folders, rename and delete.</li>
+      </ol>
+      <p class="tip">Files deleted in PikPak go to PikPak's trash. Files deleted in S3, SMB or WebDAV cannot be recovered.</p>
+      <h3>Download to a computer automatically</h3>
+      <p>Files in a folder of a drive can be downloaded to a folder on the computer automatically. Under “My drives”, choose “Add automatic download”, then the folder in the drive and the local one. By default it checks every 15 minutes and catches up on what it missed while the computer was off or asleep.</p>
+      <ul>
+        <li><strong>New files only</strong>: each file is downloaded once. You can move, rename or delete the local files freely; they are not downloaded again, and changes and deletions in the drive do not affect them.</li>
+        <li><strong>Match the drive</strong>: files changed or deleted in the drive are changed or deleted here; files you delete here are not restored. Replaced and deleted local files cannot be recovered.</li>
+      </ul>
+      <p class="tip">Neither way changes the files in the drive. If you change the folders of a download, or remove it and add it again, its record starts over.</p>
+      <details>
+        <summary>How can other devices see the files of a drive?</summary>
+        <p>Download them automatically to a folder on a computer, then share that folder with Files. Other computers, phones and browsers can then open it.</p>
+      </details>
+      <details>
+        <summary>Where are drive accounts stored?</summary>
+        <p>Only on the computer you added them on, encrypted. The space server does not store them. Removing a drive deletes the account saved on the computer and does not affect the files in the drive.</p>
+      </details>
+      <details>
+        <summary>PikPak cannot connect and needs a proxy</summary>
+        <p>Save the proxy address under “Settings → Network proxy”, then open the details of Drives in “Plugins” and choose “Use proxy” under “Network”. WebDAV and S3 on your local network can be set not to use the proxy; SMB always connects directly.</p>
+      </details>
+      <details>
+        <summary>How do I add one on a server?</summary>
+        <p>Run <code>anypath-agent plugin install org.anypath.business.drives</code>, then <code>anypath-agent plugin exec org.anypath.business.drives add --rw name webdav url=address user=username</code> and enter the password when asked.</p>
+      </details>
+    </section>
+    <section id="tools">
+      <h2>Other official plugins</h2>
+      <p>The full list is in the <a href="https://plugins.anypath.org/en">plugin market</a>. The current versions need AnyPath 1.0.12 or later.</p>
+      <ul>
+        <li><strong>Terminal</strong> (computers): PowerShell, WSL, zsh and others on this computer, and saved servers one click away over SSH. Tabs, splits, reconnecting and file transfer. It keeps running while you are on other pages and ends when AnyPath quits.</li>
+        <li><strong>Screenshot</strong> (Windows x64 and macOS arm64): capture a region, a window, the full screen or a long page with shortcuts, then mark up, copy or save. Pictures stay on this computer. The Mac version is a trial: allow screen recording at first use, and perhaps again after an update.</li>
+        <li><strong>Mail</strong> (computers): QQ, 163, Gmail, iCloud and other mailboxes with IMAP, with notifications of new mail. Most need an app password made on their website. Outlook is not available yet.</li>
+        <li><strong>Cloud Resources</strong> (computers): servers, monitoring, costs and balances of Alibaba Cloud and Google Cloud, with notifications before servers expire or when costs are unusual. It only reads. Use a key that can only query.</li>
+        <li><strong>Domains</strong> (computers): check whether a domain is available and compare first-year, renewal and transfer prices of registrars.</li>
+        <li><strong>Model Prices</strong> (all platforms): official prices of large language models and offers of other platforms, with monthly costs for your usage.</li>
+        <li><strong>RSS Reader</strong> (all platforms): pick feeds under “Discover” or enter a website. Read and starred articles sync across devices. A computer or server fetches the articles, so one of them must be online while you read on a phone or in a browser.</li>
+        <li><strong>Port Forwarding</strong> (computers and servers): install it on two devices, open a port on one, and use its web page or service on the other without exposing it to the internet. No port is open by default; an open one can be reached by all other devices of the account. On a server without a desktop, use <code>anypath-agent plugin exec org.anypath.business.forward open --http 8080 name</code>.</li>
+        <li><strong>Network Tools</strong> (computers): compare exit IPs and website times with and without the proxy, and test latency, loss, DNS and speed. The speed test has servers in China and abroad and uses up to about 400 MB per run by default.</li>
+        <li><strong>Developer Tools</strong> (all platforms): JSON, timestamps, encodings, digests, regular expressions and QR codes, all handled on this device.</li>
+        <li><strong>Pomodoro</strong> (all platforms): one timer shared by all your devices, with global shortcuts and notifications on computers.</li>
+        <li><strong>Currency Converter</strong> (all platforms): enter an amount and see it in many currencies at once.</li>
+        <li><strong>Proxy Launcher</strong> (Windows x64 and macOS): start chosen apps through an HTTP proxy without a system-wide one.</li>
+        <li><strong>Key Remapping</strong> (Windows): global shortcuts and remapped keys. Turning off or removing the plugin ends the remapping.</li>
+      </ul>
+      <p>Passwords and keys of Drives, Mail and Cloud Resources are stored only on the computer you added them on, encrypted. Syncing the settings of Cloud Resources is off by default; when on, they are encrypted on the computer before they go through the space server to your other computers.</p>
+    </section>
+    <section id="update">
+      <h2>Software updates</h2>
+      <p>The app checks for new versions by itself; you can also open “Settings → Software update”. After a new version is downloaded and its signature verified, you confirm the installation. Changing the space does not change where updates come from.</p>
+      <ul>
+        <li><strong>Windows, macOS, Linux AppImage</strong>: updates inside the app and restarts.</li>
+        <li><strong>Linux DEB</strong>: only tells you about new versions. Download them from the <a href="https://anypath.org/en#downloads">website</a>.</li>
+        <li><strong>Android</strong>: at the first update, allow AnyPath to install unknown apps, then confirm in the system dialog.</li>
+      </ul>
+      <p>The Windows installer has no Authenticode signature, and the macOS app has a temporary signature and is not notarized by Apple, so your system may warn you the first time. You can compare the download with the SHA-256 list on the same page.</p>
+      <h3>Beta versions</h3>
+      <p>Choose “Beta” under “Software update” and save. The app restarts and from then on receives only beta versions, which may be less stable. Changing back to “Official” does not downgrade; you are updated once a higher official version is out. An official version is higher than betas with the same number. Betas do not always cover every platform.</p>
+      <p>You can also choose your own update source or turn updates off. See <a href="https://github.com/anypath-org/anypath/blob/main/docs/platform.md#选择更新源">update sources</a> (in Chinese).</p>
+    </section>
+    <section id="sdk">
+      <h2>Write plugins</h2>
+      <p>Third-party plugins are written in HTML, CSS and JavaScript. Sign them with your own key and share them: no review, and no rebuilt app. You need Git and Node.js 22.18 or later.</p>
+      <pre>
+git clone https://github.com/anypath-org/plugin-template
+cd plugin-template
+npm ci --ignore-scripts
+mkdir -p dist "$HOME/.config/anypath"
+key="$HOME/.config/anypath/author.key"
+node sdk/sign.mjs keygen "$key"
+node --experimental-strip-types sdk/build.mjs web-tool dist/note.json
+node --experimental-strip-types sdk/sign.mjs pack "$key" dist/note.json dist/note-signed.json</pre>
+      <p>Choose <code>dist/note-signed.json</code> under “Plugins → Import plugin”. Create the key only once: later versions need the same one, so back it up.</p>
+      <p>Pages use the host through the <code>anypath</code> object. Declare the permissions in the manifest:</p>
+      <ul>
+        <li><code>storage</code>: keep a piece of text in the current space.</li>
+        <li><code>clipboard.read</code>, <code>clipboard.write</code>, <code>file.pick</code>, <code>qr.scan</code>: confirmed by the user each time.</li>
+        <li><code>services</code>: use services on devices of the same account, such as Files.</li>
+        <li><code>sync</code>, <code>background</code>, <code>notifications</code>, <code>hotkeys</code>: synced data, running in the background, system notifications and global shortcuts, from 1.0.11.</li>
+      </ul>
+      <p>From 1.0.12, <code>anypath.language</code> tells the page the interface language, and <code>locales</code> in the manifest holds the English name and description. The full interface is described in <a href="https://github.com/anypath-org/anypath/blob/main/docs/platform.md#开发插件">Writing plugins</a> (in Chinese). Native plugins with their own program are accepted only from the official publisher for now.</p>
+      <p>To run your own market, create <code>registry.json</code> with <code>sdk/index.mjs</code> and put it on a static HTTPS site that allows cross-origin GET, with up to 50 entries and 1 MB. Publish your key fingerprint separately.</p>
+    </section>
+  </div>
+</div>
