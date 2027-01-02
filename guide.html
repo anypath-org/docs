@@ -73,7 +73,7 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
         <li><strong>原生插件</strong>会在电脑上运行本机程序，拥有你在这台电脑上的全部权限，因此只接受官方发布的版本。</li>
       </ul>
       <p>打开插件中心时会检查更新，也可以点「检查更新」。自动更新需要在插件设置里单独开启，新增权限时会再问你。提示不兼容时，请先更新客户端。</p>
-      <p class="tip">插件市场需要 1.0.12 或更高版本。发现页是空的或只有按键重映射时，请先<a href="#update">更新客户端</a>。</p>
+      <p class="tip">插件市场需要 1.0.12 或更高版本，部分插件需要 1.0.13。发现页是空的或缺少插件时，请先<a href="#update">更新客户端</a>。</p>
       <p>侧栏里的插件图标可以拖动排序。窄屏在导航中拖动右侧手柄，也可以聚焦插件后按 Alt + ↑ 或 Alt + ↓。</p>
       <details>
         <summary>安装市场以外的插件</summary>
@@ -134,10 +134,14 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
     </section>
     <section id="tools">
       <h2>其他官方插件</h2>
-      <p>完整列表见<a href="https://plugins.anypath.org/">插件市场</a>。都需要客户端 1.0.12 或更高版本。</p>
+      <p>完整列表见<a href="https://plugins.anypath.org/">插件市场</a>。请使用客户端 1.0.13 或更高版本。</p>
       <ul>
         <li><strong>终端</strong>（电脑）　使用本机的 PowerShell、WSL、zsh 等，保存服务器后一键 SSH 连接。支持多标签、分屏、断线重连和传文件。切到其他页面后继续运行，退出 AnyPath 时结束。</li>
-        <li><strong>截图</strong>（Windows x64 和 macOS arm64）　用快捷键截取区域、窗口、全屏和长页面，直接标注、复制或保存，图片只留在本机。Mac 版为试用，首次使用要允许录屏，插件更新后可能要重新允许。</li>
+        <li><strong>截图</strong>（Windows x64 和 macOS arm64）　用快捷键截取区域、窗口、全屏和长页面，直接标注、复制或保存，图片只留在本机。Mac 版为试用，首次使用要允许录屏。</li>
+        <li><strong>启动器</strong>（Windows x64 和 macOS arm64）　按快捷键或点独立图标，输入名称、拼音或首字母打开应用、网址和文件夹。「应用管理」里可以查看占用空间并卸载应用。</li>
+        <li><strong>表情包</strong>（Windows x64 和 macOS arm64）　收藏常用图片，聊天时按快捷键查找，点一下复制后粘贴。图片只留在本机。</li>
+        <li><strong>菜单栏</strong>（macOS arm64）　收起和展开菜单栏里不常看的图标。</li>
+        <li><strong>两步验证器</strong>（电脑和 Android）　生成登录网站用的两步验证码，断网也能用，可导入 Google 身份验证器的账号，可选加密同步。</li>
         <li><strong>邮箱</strong>（电脑）　收发 QQ、163、Gmail、iCloud 等支持 IMAP 的邮箱，有新邮件时提醒。多数邮箱需要在网页版生成授权码或专用密码。Outlook 暂不可用。</li>
         <li><strong>云资源</strong>（电脑）　查看阿里云和谷歌云的服务器、监控、费用与余额，到期或花费异常时提醒，只读取、不修改。请使用只有查询权限的密钥。</li>
         <li><strong>域名</strong>（电脑）　查询域名能否注册，比较各注册商的首年、续费和转入价。</li>
@@ -161,7 +165,7 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
         <li><strong>Linux DEB</strong>　只提示新版本，请从<a href="https://anypath.org/#downloads">官网</a>下载安装。</li>
         <li><strong>Android</strong>　首次更新时需要允许 AnyPath「安装未知应用」，再在系统界面确认。</li>
       </ul>
-      <p>Windows 安装包没有 Authenticode 签名，macOS 使用临时签名、未经 Apple 公证，首次打开时系统可能会警告。下载后可以对照同页的 SHA-256 清单核对。</p>
+      <p>Windows 安装包没有 Authenticode 签名，macOS 使用自签名证书、未经 Apple 公证，首次打开时系统可能会警告。下载后可以对照同页的 SHA-256 清单核对。</p>
       <h3>测试版</h3>
       <p>在「软件更新」中选择「测试版」，保存后客户端重启，之后只收到测试版，可能不够稳定。改回「官方更新」不会降级，等到有更高的正式版时才会更新；同号的正式版高于测试版。测试版不一定覆盖所有平台。</p>
       <p>也可以选择自托管更新源或关闭更新，见<a href="https://github.com/anypath-org/anypath/blob/main/docs/platform.md#选择更新源">更新源说明</a>。</p>

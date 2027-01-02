@@ -74,7 +74,7 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
         <li><strong>Native plugins</strong> run a program on your computer with all of your rights there, so only officially published ones are accepted.</li>
       </ul>
       <p>AnyPath checks for updates when you open Plugins, or when you choose “Check for updates”. Turn on automatic updates in the plugin settings; new permissions are always asked for. If a plugin is not compatible, update the app first.</p>
-      <p class="tip">The plugin market needs version 1.0.12 or later. If Discover is empty or shows only Key Remapping, <a href="#update">update the app</a> first.</p>
+      <p class="tip">The plugin market needs version 1.0.12 or later, and some plugins need version 1.0.13. If Discover is empty or plugins are missing, <a href="#update">update the app</a> first.</p>
       <p>Drag the plugin icons in the sidebar to sort them. In a narrow window, drag the handle on the right in the navigation, or focus a plugin and press Alt + ↑ or Alt + ↓.</p>
       <details>
         <summary>Plugins from outside the market</summary>
@@ -135,10 +135,14 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
     </section>
     <section id="tools">
       <h2>Other official plugins</h2>
-      <p>The full list is in the <a href="https://plugins.anypath.org/en">plugin market</a>. The current versions need AnyPath 1.0.12 or later.</p>
+      <p>The full list is in the <a href="https://plugins.anypath.org/en">plugin market</a>. Use AnyPath 1.0.13 or later.</p>
       <ul>
         <li><strong>Terminal</strong> (computers): PowerShell, WSL, zsh and others on this computer, and saved servers one click away over SSH. Tabs, splits, reconnecting and file transfer. It keeps running while you are on other pages and ends when AnyPath quits.</li>
-        <li><strong>Screenshot</strong> (Windows x64 and macOS arm64): capture a region, a window, the full screen or a long page with shortcuts, then mark up, copy or save. Pictures stay on this computer. The Mac version is a trial: allow screen recording at first use, and perhaps again after an update.</li>
+        <li><strong>Screenshot</strong> (Windows x64 and macOS arm64): capture a region, a window, the full screen or a long page with shortcuts, then mark up, copy or save. Pictures stay on this computer. The Mac version is a trial: allow screen recording at first use.</li>
+        <li><strong>Launcher</strong> (Windows x64 and macOS arm64): press a shortcut or click its own icon and type a name to open apps, websites and folders. Its app manager shows how much room apps take and uninstalls them.</li>
+        <li><strong>Stickers</strong> (Windows x64 and macOS arm64): keep your favorite pictures, find them with a shortcut while chatting, and click to copy. Pictures stay on this computer.</li>
+        <li><strong>Menu Bar</strong> (macOS arm64): hide and show menu bar icons you rarely need.</li>
+        <li><strong>Authenticator</strong> (computers and Android): two-step verification codes for your sign-ins, even offline. Imports accounts from Google Authenticator and can sync them encrypted.</li>
         <li><strong>Mail</strong> (computers): QQ, 163, Gmail, iCloud and other mailboxes with IMAP, with notifications of new mail. Most need an app password made on their website. Outlook is not available yet.</li>
         <li><strong>Cloud Resources</strong> (computers): servers, monitoring, costs and balances of Alibaba Cloud and Google Cloud, with notifications before servers expire or when costs are unusual. It only reads. Use a key that can only query.</li>
         <li><strong>Domains</strong> (computers): check whether a domain is available and compare first-year, renewal and transfer prices of registrars.</li>
@@ -162,7 +166,7 @@ python3 -c 'import json;print(json.load(open("agent.json"))["sha256"]+"  anypath
         <li><strong>Linux DEB</strong>: only tells you about new versions. Download them from the <a href="https://anypath.org/en#downloads">website</a>.</li>
         <li><strong>Android</strong>: at the first update, allow AnyPath to install unknown apps, then confirm in the system dialog.</li>
       </ul>
-      <p>The Windows installer has no Authenticode signature, and the macOS app has a temporary signature and is not notarized by Apple, so your system may warn you the first time. You can compare the download with the SHA-256 list on the same page.</p>
+      <p>The Windows installer has no Authenticode signature, and the macOS app is signed with our own certificate and not notarized by Apple, so your system may warn you the first time. You can compare the download with the SHA-256 list on the same page.</p>
       <h3>Beta versions</h3>
       <p>Choose “Beta” under “Software update” and save. The app restarts and from then on receives only beta versions, which may be less stable. Changing back to “Official” does not downgrade; you are updated once a higher official version is out. An official version is higher than betas with the same number. Betas do not always cover every platform.</p>
       <p>You can also choose your own update source or turn updates off. See <a href="https://github.com/anypath-org/anypath/blob/main/docs/platform.md#选择更新源">update sources</a> (in Chinese).</p>
